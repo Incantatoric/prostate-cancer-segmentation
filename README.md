@@ -1,6 +1,58 @@
-# CS7642 Prostate Cancer Detection (PI-CAI)
+# Prostate Cancer Segmentation on MRI (PI-CAI)
 
-This repository contains a custom, state-of-the-art Deep Learning pipeline for clinically significant Prostate Cancer (csPCa) segmentation. It leverages multiparametric MRI (T2W and ADC) and features a custom Dual-Encoder 2.5D U-Net with Cross-Attention mechanisms.
+A deep-learning pipeline that outlines clinically significant prostate cancer (csPCa) on prostate MRI. A 2.5D dual-encoder U-Net reads T2-weighted and ADC scans through separate encoders and fuses them at the bottleneck, optionally with cross-attention. It is trained and evaluated on the public [PI-CAI](https://pi-cai.grand-challenge.org/) dataset.
+
+Team project for Georgia Tech's graduate Deep Learning course (CS 7643), spring 2026.
+
+![T2 MRI slice, expert lesion outline, and model prediction](experiments/2026-04_unet25d_grid_search/runs/run_lr0.0003_focal0.25_wd0.0001_fcb32_noattn/best_prediction.png)
+*Best-case test slice (slice Dice 0.93). Across the whole test set, the best model scores Dice 0.59.*
+
+## Results
+
+Thirteen configurations (learning rate, network width, cross-attention on or off, focal-loss α) were trained and scored on a held-out test set of 48 patients, half of them with csPCa.
+
+| Model | Test Dice | Test sensitivity |
+|---|---|---|
+| **Width 32, no cross-attention (best)** | **0.590** | **0.615** |
+| Same settings, with cross-attention | 0.493 | 0.493 |
+| Best model with cross-attention (width 32, lr 5e-4) | 0.508 | 0.481 |
+
+Removing the cross-attention block gave the best model: at otherwise identical settings, test Dice rose from 0.493 to 0.590. The same model was also the best run on validation, so the choice does not depend on the test set.
+
+The full results table, per-epoch training logs, learning curves, the data split and the best checkpoint (50 MB) are in [`experiments/2026-04_unet25d_grid_search`](experiments/2026-04_unet25d_grid_search/).
+
+## Repository guide
+
+| Branch or folder | Contents |
+|---|---|
+| `main` | Latest pipeline: strict, shift and adaptive preprocessing, the 2.5D U-Net, a 2D U-Net, training and evaluation scripts |
+| `feat/unet-cross-attention` | The exact code behind the results above (commit [`8f28127`](https://github.com/Incantatoric/prostate-cancer-segmentation/commit/8f28127)), including the grid-search and fusion-ablation scripts |
+| `experiments/` | Archived outputs of the final experiments |
+| Other branches | Development history, kept unchanged |
+
+## Data
+
+The dataset is not included. Extract the [PI-CAI public training and development images](https://zenodo.org/records/6624726) (CC BY-NC 4.0) into `images/` (one folder per patient), and copy three folders from [picai_labels](https://github.com/DIAGNijmegen/picai_labels) into `labels/`:
+
+| `labels/` folder | Path in picai_labels |
+|---|---|
+| `resampled/` | `csPCa_lesion_delineations/human_expert/resampled` |
+| `Bosma22b/` | `anatomical_delineations/whole_gland/AI/Bosma22b` |
+| `Yuan23/` | `anatomical_delineations/zonal_pz_tz/AI/Yuan23` |
+
+Then set `IS_ONE_DRIVE = False` in `utils/loader.py` so the loader reads these local folders.
+
+## Team
+
+This was a team project, and each member's work is visible in the commit history. This repository mirrors the original team repository, [Njenkins37/prostate_neural_network](https://github.com/Njenkins37/prostate_neural_network), with every branch and its full history. It also adds the experiment outputs that were never committed there.
+
+My contributions:
+
+- Data pipeline: MRI loading with ADC-to-T2 spatial alignment, strict and shift gland-centred cropping, class-balanced patient splits
+- The 2.5D dual-encoder U-Net pipeline, from preprocessing through training
+- The cross-attention ablation (`use_attention`), the grid search and the run analysis
+
+---
 
 ## 1. Project Structure
 ```text
@@ -8,6 +60,7 @@ This repository contains a custom, state-of-the-art Deep Learning pipeline for c
 ├── config/
 │   ├── dataset.yaml            # Master configuration for data & pipeline
 │   └── default.yaml
+├── experiments/                # Archived results, training logs and best checkpoint
 ├── models/
 │   ├── blocks.py               # Custom NN modules (CrossAttention, DoubleConv)
 │   ├── unet2_5d.py             # Master architecture
@@ -33,7 +86,7 @@ This repository contains a custom, state-of-the-art Deep Learning pipeline for c
 2. Create a virtual environment: `python -m venv .venv`
 3. Activate the environment:
    * **Mac/Linux:** `source .venv/bin/activate` 
-   * **Windows:** `venv\Scripts\activate`
+   * **Windows:** `.venv\Scripts\activate`
 4. Install dependencies: `pip install -r requirements.txt`
 5. Install the project locally: `pip install -e .`
 
