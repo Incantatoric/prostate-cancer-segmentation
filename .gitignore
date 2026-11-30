@@ -25,3 +25,5 @@ labels/*
 *.png
 *.pth
 *.log
+# Archived experiment outputs (results, logs, best checkpoint) are tracked on purpose.
+!experiments/**

@@ -1,0 +1,53 @@
+{
+  "created_utc": "20260428_072245",
+  "manifest": "/home/incantator/Documents/CS7642_prostate/data/ml_manifest_strict_128.json",
+  "ranked_by": "val_dice",
+  "trials": 2,
+  "rows": [
+    {
+      "trial": 1,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "feature_base": 64,
+      "use_attention": true,
+      "focal_alpha": 0.25,
+      "train_exit_code": 0,
+      "checkpoint": "models/weights/unet25d_lr0.0005_focal0.25_wd0.0001_fcb64_attn_best.pth",
+      "val_dice": "0.292955",
+      "val_sensitivity": "0.206934",
+      "test_dice": "0.496383",
+      "test_sensitivity": "0.412578",
+      "notes": ""
+    },
+    {
+      "trial": 2,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "feature_base": 64,
+      "use_attention": false,
+      "focal_alpha": 0.25,
+      "train_exit_code": 0,
+      "checkpoint": "models/weights/unet25d_lr0.0005_focal0.25_wd0.0001_fcb64_noattn_best.pth",
+      "val_dice": "0.338255",
+      "val_sensitivity": "0.361553",
+      "test_dice": "0.522499",
+      "test_sensitivity": "0.563090",
+      "notes": ""
+    }
+  ],
+  "best": {
+    "trial": 2,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "feature_base": 64,
+    "use_attention": false,
+    "focal_alpha": 0.25,
+    "train_exit_code": 0,
+    "checkpoint": "models/weights/unet25d_lr0.0005_focal0.25_wd0.0001_fcb64_noattn_best.pth",
+    "val_dice": "0.338255",
+    "val_sensitivity": "0.361553",
+    "test_dice": "0.522499",
+    "test_sensitivity": "0.563090",
+    "notes": ""
+  }
+}

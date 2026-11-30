@@ -1,0 +1,38 @@
+{
+  "created_utc": "20260428_080359",
+  "manifest": "/home/incantator/Documents/CS7642_prostate/data/ml_manifest_strict_128.json",
+  "ranked_by": "val_dice",
+  "trials": 1,
+  "rows": [
+    {
+      "trial": 1,
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "feature_base": 64,
+      "use_attention": true,
+      "focal_alpha": 0.25,
+      "train_exit_code": 0,
+      "checkpoint": "models/weights/unet25d_lr0.0005_focal0.25_wd0.0001_fcb64_attn_best.pth",
+      "val_dice": "0.262345",
+      "val_sensitivity": "0.216629",
+      "test_dice": "0.446532",
+      "test_sensitivity": "0.414765",
+      "notes": ""
+    }
+  ],
+  "best": {
+    "trial": 1,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "feature_base": 64,
+    "use_attention": true,
+    "focal_alpha": 0.25,
+    "train_exit_code": 0,
+    "checkpoint": "models/weights/unet25d_lr0.0005_focal0.25_wd0.0001_fcb64_attn_best.pth",
+    "val_dice": "0.262345",
+    "val_sensitivity": "0.216629",
+    "test_dice": "0.446532",
+    "test_sensitivity": "0.414765",
+    "notes": ""
+  }
+}

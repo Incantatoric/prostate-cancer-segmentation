@@ -1,0 +1,7 @@
+Run tag: lr0.0005_focal0.25_wd0.0001_fcb48_attn
+feature_base: 48 (widths [48, 96, 192, 384])
+use_attention: True
+Evaluation Split: TEST
+------------------------------
+Global Dice Score: 0.3726
+Sensitivity (Recall): 0.3018

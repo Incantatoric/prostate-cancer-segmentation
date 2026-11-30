@@ -1,0 +1,7 @@
+Run tag: lr0.0005_focal0.25_wd0.0001_fcb64_noattn
+feature_base: 64 (widths [64, 128, 256, 512])
+use_attention: False
+Evaluation Split: TEST
+------------------------------
+Global Dice Score: 0.5485
+Sensitivity (Recall): 0.5152

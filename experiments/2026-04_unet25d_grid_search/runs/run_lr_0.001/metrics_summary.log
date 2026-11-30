@@ -1,0 +1,7 @@
+Run tag: lr0.001
+feature_base: 64 (widths [64, 128, 256, 512])
+use_attention: True
+Evaluation Split: TEST
+------------------------------
+Global Dice Score: 0.3659
+Sensitivity (Recall): 0.3211
